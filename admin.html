@@ -1,0 +1,66 @@
+<html>
+    <pre>
+    <body>
+        <h1>Bienvenue</h1>
+        <meta charaset="UTF-8">
+
+        <h2>1. Afficher mes informations </h2>
+            <pre>
+            <form action = 'affichage_employe.php' method = 'post'>
+                Mon identifiant : <input type = 'text' name = 'idaff'>
+                
+                <input type = 'submit' value =  'Afficher'>
+            </form>
+            </pre>
+        <pre>
+
+        
+        <h2>2. Ajouter un employe</h2> 
+            <form action='ajout_employe.php' method='post'>
+                Nom : <input type='text' name='nom'> <br>
+                Prenom : <input type='text' name='prenom'> <br>
+                Grade : <input type='text' name='grade'> <br>
+                Mot de passe : <input type='text' name='mdp'> <br>
+
+                <input type='submit' value='ajouter'>
+            </form>
+        </pre>
+
+        <pre>
+            <h2>3. Supprimer un employe</h2>
+            <form action = 'suppression_employe.php' method = 'post'>
+                ID de l'employe supprimer  : <input type = 'text' name = 'idsupp'>
+
+                <input type = 'submit' value = 'Supprimer'>                                               
+            </form>
+        </pre>
+
+        <pre>
+            <h2>4. placer un client sur liste noire</h2>
+            <form action = 'liste_noire.php' method = 'post'>
+                E-mail du client a placer su liste noire: <input type = 'text' name = 'email'>
+                
+                <input type = 'submit' value = 'Mettre à jour'>                                                     
+            </form>
+        </pre>
+
+        <pre>
+            <h2>5. Afficher les commandes non terminees</h2>
+            <form action = 'commande_act.php' method = 'post'>
+                        <input type = 'submit' value = ' Afficher'>
+            </form>
+        </pre>
+
+
+        <pre>
+            <pre>
+                <h2>6. Afficher l'historique des commandes</h2>
+            <form action = 'histo.php' method = 'post'>     
+                <input type = 'submit' value = 'Afficher'>
+            </form>
+            </pre>
+        </pre>
+
+
+
+</html>
