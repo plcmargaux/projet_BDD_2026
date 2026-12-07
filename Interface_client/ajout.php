@@ -12,9 +12,12 @@ try {
     $Code_postal = $_POST['Code_postal'];
     $Email = $_POST['Email'];
 
+    //hachage du mdp
+    $pwd_hashed = password_hash($MDP_client,PASSWORD_DEFAULT);
+
     // Connexion à la base de données
     $base = new PDO(
-        'mysql:host=localhost;dbname=projet;charset=utf8',
+        'mysql:host=localhost;dbname=projet2;charset=utf8',
         'root',
         ''
     );
@@ -23,7 +26,7 @@ try {
 
     // Préparation de la requête SQL
     $sql = "INSERT INTO client
-            (Nom, Prenom, Rue, N_adre, MDP_client, Code_postal, Email)
+            (Nom, Prenom, Rue, N_adre, MDP_client, Code_postal, E_mail)
             VALUES (:Nom, :Prenom, :Rue, :N_adre, :MDP_client, :Code_postal, :Email)";
 
     $requete = $base->prepare($sql);
@@ -34,7 +37,7 @@ try {
         ':Prenom' => $Prenom,
         ':Rue'=> $Rue,
         ':N_adre'=> $N_adre,
-        ':MDP_client'=> $MDP_client,
+        ':MDP_client'=> $pwd_hashed,
         ':Code_postal'=> $Code_postal,
         ':Email' => $Email
     ]);

@@ -5,7 +5,7 @@ try {
 
     // 1. Connexion à la base de données
     $base = new PDO(
-        'mysql:host=localhost;dbname=projet;charset=utf8',
+        'mysql:host=localhost;dbname=projet2;charset=utf8',
         'root',
         ''
     );
@@ -16,20 +16,28 @@ try {
     $Email = $_POST['Email'] ?? '';
     $MDP_client = $_POST['MDP_client'] ?? '';
 
-    // 3. Vérification des informations dans la table client
+    // 3. requete dans la BDD des informations dans la table client
     $sql = "SELECT * FROM client
-            WHERE Email = :Email
-            AND MDP_client = :MDP_client";
+            WHERE E_mail = :Email";
 
     $requete = $base->prepare($sql);
 
     $requete->execute([
-        ':Email' => $Email,
-        ':MDP_client' => $MDP_client
+        ':Email' => $Email
     ]);
+
+
 
     // 4. Récupération du résultat
     $client = $requete->fetch(PDO::FETCH_ASSOC);
+    $mdp=$client['MDP_client'];
+    if(password_verify($MDP_client,$mdp)){
+        echo "Mot de passe valide";
+    }
+    else{
+        die("Mot de passe incorrect");
+    }
+    
 
 }
 catch (PDOException $e) {
@@ -65,7 +73,7 @@ catch (PDOException $e) {
     <form action="modifier.php" method="post">
 
         <input type="hidden" name="Email"
-        value="<?php echo htmlspecialchars($client['Email']); ?>">
+        value="<?php echo htmlspecialchars($client['E_mail']); ?>">
         
         <input type="submit" name="afficher" value="Mettre à jour">
     
@@ -78,7 +86,7 @@ catch (PDOException $e) {
 
     <form action="commande2.php" method="post">
         <input type="hidden" name="Email"
-        value="<?php echo htmlspecialchars($client['Email']); ?>">
+        value="<?php echo htmlspecialchars($client['E_mail']); ?>">
 
         <input type="submit" value="Commandes">
 

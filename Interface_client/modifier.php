@@ -5,7 +5,7 @@ try {
 
     // Connexion à la base de données
     $base = new PDO(
-        'mysql:host=localhost;dbname=projet;charset=utf8',
+        'mysql:host=localhost;dbname=projet2;charset=utf8',
         'root',
         ''
     );
@@ -20,7 +20,7 @@ try {
     }
 
     // Vérification de l'existence du client
-    $sql = "SELECT * FROM client WHERE Email = :Email";
+    $sql = "SELECT * FROM client WHERE E_mail = :Email";
 
     $requete = $base->prepare($sql);
     $requete->execute([':Email' => $Email]);
@@ -35,7 +35,7 @@ try {
     if ($_SERVER['REQUEST_METHOD'] === 'POST'
         && isset($_POST['modifier'])) {
 
-        $champs = ['Nom', 'Prenom', 'Rue', 'N_adre', 'MDP_client', 'Code_postal', 'Email'];
+        $champs = ['Nom', 'Prenom', 'Rue', 'N_adre', 'Code_postal', 'E_mail'];
 
         $modifications = [];
         $parametres = [];
@@ -58,7 +58,7 @@ try {
 
             $sql = "UPDATE client SET "
                  . implode(', ', $modifications)
-                 . " WHERE Email = :Email";
+                 . " WHERE E_mail = :Email";
 
             $parametres[':Email'] = $Email;
 
@@ -110,11 +110,6 @@ try {
         Numéro :
         <input type="text" name="N_adre"
                value="<?php echo htmlspecialchars($client['N_adre']); ?>">
-        <br><br>
-
-        Mot de passe :
-        <input type="text" name="MDP_client"
-               value="<?php echo htmlspecialchars($client['MDP_client']); ?>">
         <br><br>
 
         Code postal :

@@ -1,9 +1,10 @@
 <?php
 try{
+	$id=$_POST['idaff'];
 	$base = new PDO('mysql:host=localhost;dbname=projet2','root','');
 	echo "Connexion à la base de données réussite <br>";
 	
-	$sql = "SELECT IDemploye,Nom_e, Prenom_e, Nom_du_grade FROM employe, grade WHERE  employe.IDgrade=grade.IDgrade";
+	$sql = "SELECT IDemploye,Nom_e, Prenom_e, Nom_du_grade FROM employe, grade WHERE  employe.IDgrade=grade.IDgrade AND employe.IDemploye=idaff";
 	$resultat=$base->query($sql);
 	echo "<br>";
 	echo "<br>";
