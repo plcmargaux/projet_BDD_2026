@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Interface Client</title>
+</head>
+
+<body>
+
+    <h1>Interface Client</h1>
+
+    <!-- 1. AJOUTER UN CLIENT -->
+
+    <h2>1. S'enregistrer comme client</h2>
+
+    <form action="ajout.php" method="post">
+
+        Nom :
+        <input type="text" name="Nom" required>
+        <br><br>
+
+        Prénom :
+        <input type="text" name="Prenom" required>
+        <br><br>
+
+        Rue :
+        <input type="text" name="Rue" required>
+        <br><br>
+
+        Numéro :
+        <input type="text" name="N_adre" required>
+        <br><br>
+
+        Mot de passe :
+        <input type="password" name="MDP_client" required>
+        <br><br>
+
+        Code postal :
+        <input type="number" name="Code_postal" required>
+        <br><br>
+
+        E-mail :
+        <input type="email" name="Email" required>
+        <br><br>
+
+        <input type="submit" value="Ajouter">
+
+    </form>
+
+
+    <!-- 2. CONNEXION -->
+
+    <h2>2. Vous avez déjà un compte ? </h2>
+
+    <h3> Saisissez votre adresse e-mail et votre mot de passe </h2>
+
+    <form action="connexion.php" method="post">
+        E-mail : 
+        <input type="email" name="Email" required>
+        <br><br>
+
+        Mot de passe : 
+        <input type="password" name="MDP_client" required>
+        <br><br>
+
+        <input type="submit" value="Connexion">
+
+    </form>
+
+
+</body>
+
+</html>
