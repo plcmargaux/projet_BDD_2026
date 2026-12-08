@@ -52,6 +52,7 @@ try {
 
         $Nom_p = trim($_POST['Nom_p'] ?? '');
         $Commentaire = trim($_POST['Commentaires'] ?? '');
+        $quantite=trim($_POST['Quantite']);
 
         if ($Nom_p === '') {
 
@@ -60,7 +61,7 @@ try {
         } else {
             echo "Lancement de la commande";
             // Vérifier que le produit existe
-            $sql = "SELECT Nom_p,Code_produit
+            $sql = "SELECT Nom_p,Code_produit,Quantite_en_stock
                     FROM Produit
                     WHERE Nom_p = :Nom_p";
 
@@ -77,6 +78,7 @@ try {
                 echo "Le produit indiqué n'existe pas.";
 
             } else {
+                if($produit['Quantite_en_stock']>=$quantite){
 
                 // Construire le commentaire de la commande
 
@@ -101,11 +103,44 @@ try {
                 $requete->execute();
 
                 $prod=$produit['Code_produit'];
-                $sql3="INSERT INTO liste_articles(N_commande,Code_produit,Quantite) VALUES ($num,$prod,1);";
+                $sql3="INSERT INTO liste_articles(N_commande,Code_produit,Quantite) VALUES ($num,$prod,$quantite);";
                 $requete = $base->prepare($sql3);
                 $requete->execute();
                 
 
+                //assignation a un employe
+                $sql="SELECT IDemploye FROM employe WHERE IDgrade=2";
+                $resultat=$base->query($sql);
+                echo "<br>";
+                echo "<br>";
+                $tab=$resultat->fetchAll();
+                $count=sizeof($tab);
+                $candidats=[];
+                
+                if($count >=1){
+                    foreach($tab as $ligne)
+                        {
+                        $id=$ligne['IDemploye'];
+                        $candidats[]=$id;
+                        }
+                    }
+                else{
+                    echo "Il n'y a pas d'employe disponible";
+                }
+
+                $random=array_rand($candidats);
+                $assigne = $candidats[$random];
+                $sql3="INSERT INTO en_charge(N_commande,IDemploye) VALUES ($num,$assigne);";
+                $requete = $base->prepare($sql3);
+                $requete->execute();
+
+                $nouv_qte=$produit['Quantite_en_stock']-$quantite;
+                $sql="UPDATE produit SET Quantite_en_stock = $nouv_qte";
+                $requete = $base->prepare($sql);
+                $requete->execute();
+
+                }
+                else{ echo "La quantite du produit demandé est trop grande";}
             }
         }
     }
@@ -170,6 +205,12 @@ try {
         <label for="Nom_p">Nom du produit :</label>
 
         <input type="text" id="Nom_p" name="Nom_p" required>
+
+        <br><br>
+
+        <label for="Quantite">Quantite :</label>
+
+        <input type="text" id="Quantite" name="Quantite" required>
 
         <br><br>
 
