@@ -3,7 +3,7 @@ try {
 
     // Connexion à la base de données
     $base = new PDO(
-        'mysql:host=localhost;dbname=projet;charset=utf8',
+        'mysql:host=localhost;dbname=projet2;charset=utf8',
         'root',
         ''
     );
@@ -20,7 +20,7 @@ try {
 
 
     // Vérification de l'existence du client
-    $sql = "SELECT * FROM client WHERE Email = :Email";
+    $sql = "SELECT * FROM client WHERE E_mail = :Email";
 
     $requete = $base->prepare($sql);
 
@@ -37,7 +37,7 @@ try {
 
     // 4. Récupération de la liste des produits
     $sql = "SELECT Code_produit, Nom_p, Prix
-            FROM Produit
+            FROM produit
             ORDER BY Nom_p";
 
     $requete = $base->prepare($sql);
@@ -51,16 +51,16 @@ try {
     if (isset($_POST['valider_commande'])) {
 
         $Nom_p = trim($_POST['Nom_p'] ?? '');
-        $Commentaire = trim($_POST['Commentaire'] ?? '');
+        $Commentaire = trim($_POST['Commentaires'] ?? '');
 
-        if ($Nom_p === '' || $Commentaire === '') {
+        if ($Nom_p === '') {
 
-            echo "Veuillez renseigner le produit et le commentaire.";
+            echo "Veuillez renseigner le produit";
 
         } else {
-
+            echo "Lancement de la commande";
             // Vérifier que le produit existe
-            $sql = "SELECT Nom_p
+            $sql = "SELECT Nom_p,Code_produit
                     FROM Produit
                     WHERE Nom_p = :Nom_p";
 
@@ -79,25 +79,32 @@ try {
             } else {
 
                 // Construire le commentaire de la commande
-                $Commentaires = "Produit commandé : " . $Nom_p
-                               . "\nCommentaire : " . $Commentaire;
 
                 // La commande
                 $sql = "INSERT INTO commande
-                        (`Date`, Commentaires, Email)
-                        VALUES (CURDATE(), :Commentaires, :Email)";
+                        (Date, Commentaires, E_mail)
+                        VALUES (CURDATE(), '$Commentaire', '$Email');";
 
                 $requete = $base->prepare($sql);
 
-                $requete->execute([
-                    ':Commentaires' => $Commentaires,
-                    ':Email' => $Email
-                ]);
+                $requete->execute();
+
 
                 echo "<h2>Commande enregistrée avec succès !</h2>";
 
-                echo "Numéro de commande : "
-                     . $base->lastInsertId();
+                $num=$base->lastInsertId();
+                echo "Numéro de commande : ". $num;
+
+                $sql2="INSERT INTO lien_etat(N_commande,IDetat_commande,Date_heure) 
+                        VALUES ($num,1,CURDATE())";
+                $requete = $base->prepare($sql2);
+                $requete->execute();
+
+                $prod=$produit['Code_produit'];
+                $sql3="INSERT INTO liste_articles(N_commande,Code_produit,Quantite) VALUES ($num,$prod,1);";
+                $requete = $base->prepare($sql3);
+                $requete->execute();
+                
 
             }
         }
@@ -155,7 +162,7 @@ try {
 
     <h2>Effectuer une commande</h2>
 
-    <form action="commande.php" method="post">
+    <form action='commande.php' method="post">
 
         <input type="hidden" name="Email"
                value="<?php echo htmlspecialchars($Email); ?>">

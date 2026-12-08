@@ -100,8 +100,9 @@ catch (PDOException $e) {
 
     <h2>5. Mettre à jour le stock</h2>
             <form action ='stock.php' method ='post'>
-                Identifiant du produit a remettre en stock <input type="text" name="prod" value=
-
+                Identifiant du produit : <input type="text" name="prod">
+                Nouvelle quantite : <input type="text" name="qte">
+            </form>
 
 <?php } else { ?>
 

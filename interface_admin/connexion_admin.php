@@ -128,6 +128,10 @@ catch (PDOException $e) {
                 <input type = 'submit' value = 'Afficher'>
             </form>
 
+    <h2>8. Afficher la liste des produits</h2>
+            <form action ='prod.php' metho='post'>
+                <input type='submit' value='Afficher'>
+            </form>
 
 
 <?php } else { ?>
