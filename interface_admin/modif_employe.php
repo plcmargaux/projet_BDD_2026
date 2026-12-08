@@ -15,11 +15,11 @@ try {
     // Récupération de l'identifiant
     $idmodif = $_POST['idmodif'] ?? '';
 
-    // Vérification de l'existence du client
-    $sql = "SELECT * FROM employe WHERE employe.IDemploye = :id";
+    // Vérification de l'existence de l'employe
+    $sql = "SELECT * FROM employe WHERE IDemploye = :idmodif ";
 
     $requete = $base->prepare($sql);
-    $requete->execute([':id' => $idmodif]);
+    $requete->execute([':idmodif' => $idmodif]);
 
     $empl = $requete->fetch(PDO::FETCH_ASSOC);
 
@@ -56,7 +56,7 @@ try {
                  . implode(', ', $modifications)
                  . " WHERE IDemploye = :id";
 
-            $parametres[':id'] = $id;
+            $parametres[':id'] = $idmodif;
 
             $requete = $base->prepare($sql);
             $requete->execute($parametres);
@@ -79,14 +79,11 @@ try {
 
     <h1>Modifier mes informations personnelles</h1>
 
-    <p>Identifiant client :
-       <strong><?php echo htmlspecialchars($Email); ?></strong>
+    <p>Identifiant employé :
+       <strong><?php echo htmlspecialchars($idmodif); ?></strong>
     </p>
 
     <form action="modif_employe.php" method="post">
-
-        <input type="hidden" name="Id"
-               value="<?php echo htmlspecialchars($idmodif); ?>">
 
         Nom :
         <input type="text" name="Nom"

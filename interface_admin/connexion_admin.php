@@ -76,7 +76,7 @@ catch (PDOException $e) {
 
     <h2>2. Mettre à jour mes informations personnelles</h2>
     
-    <form action="modifier.php" method="post">
+    <form action="modif_employe.php" method="post">
 
         <input type="hidden" name="idmodif"
         value="<?php echo htmlspecialchars($employe['IDemploye']); ?>">
