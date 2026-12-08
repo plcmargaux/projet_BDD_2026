@@ -84,7 +84,7 @@ catch (PDOException $e) {
 
     <h2>3. Effectuer une commande</h2>
 
-    <form action="commande2.php" method="post">
+    <form action="commande.php" method="post">
         <input type="hidden" name="Email"
         value="<?php echo htmlspecialchars($client['E_mail']); ?>">
 

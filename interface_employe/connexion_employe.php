@@ -84,7 +84,7 @@ catch (PDOException $e) {
     
     </form>
 
-    <h2>6. Afficher mes commandes non terminees</h2>
+    <h2>3. Afficher mes commandes non terminees</h2>
             <form action = 'commande_act.php' method = 'post'>
                         <input type="hidden" name="id" value="<?php echo htmlspecialchars($employe['IDemploye']); ?>"> 
                         <input type = 'submit' value = ' Afficher'>
@@ -92,12 +92,15 @@ catch (PDOException $e) {
 
 
 
-    <h2>7. Afficher mon historique des commandes</h2>
+    <h2>4. Afficher mon historique des commandes</h2>
             <form action = 'histo.php' method = 'post'>  
                 <input type="hidden" name="id" value="<?php echo htmlspecialchars($employe['IDemploye']); ?>">   
                 <input type = 'submit' value = 'Afficher'>
             </form>
 
+    <h2>5. Mettre à jour le stock</h2>
+            <form action ='stock.php' method ='post'>
+                Identifiant du produit a remettre en stock <input type="text" name="prod" value=
 
 
 <?php } else { ?>
