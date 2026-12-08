@@ -61,10 +61,20 @@ catch (PDOException $e) {
 <?php if ($client) { ?>
 
     <h1>Bienvenue <?php echo htmlspecialchars($client['Prenom']); ?>
-        <?php echo htmlspecialchars($client['Nom']); ?> !
+        <?php echo htmlspecialchars($client['Nom']); ?> 
     </h1>
 
     <p>Vous êtes connecté avec succès.</p>
+
+    <h2>1. Afficher mes informations</h2>
+    <form action="affichage_client.php" method="post">
+    <input type="hidden" name="Email"
+        value="<?php echo htmlspecialchars($client['E_mail']); ?>">
+        
+        <input type="submit" name="afficher" value="Ajouter">
+    
+    </form>
+
 
     <!-- 2. MODIFIER UN CLIENT -->
 
