@@ -6,7 +6,7 @@ try{
 	$id_empl=$_POST['id'];
 
 	$sql = "SELECT commande.N_commande, commande.Date, commande.Commentaires, commande.E_mail, employe.Nom_e, employe.Prenom_e, produit.Nom_p FROM commande,en_charge, employe, produit, lien_etat,etat_de_commande 
-	WHERE  employe.IDemploye=en_charge.IDemploye and employe.IDemploye='$id' and commande.N_commande=en_charge.N_commande and commande.N_commande=lien_etat.N_commande and lien_etat.IDetat_commande=etat_de_commande.IDetat_commande and (etat_de_commande.etat='en cours' or etat_de_commande.etat='a traiter');";
+	WHERE  employe.IDemploye=en_charge.IDemploye and employe.IDemploye='$id_empl' and commande.N_commande=en_charge.N_commande and commande.N_commande=lien_etat.N_commande and lien_etat.IDetat_commande=etat_de_commande.IDetat_commande and (etat_de_commande.etat='en cours' or etat_de_commande.etat='a traiter');";
 	$resultat=$base->query($sql);
 	echo "<br>";
 	echo "<br>";

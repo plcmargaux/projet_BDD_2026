@@ -15,23 +15,24 @@ try {
     // Récupération de l'identifiant
     $idmodif = $_POST['idmodif'] ?? '';
 
+
     // Vérification de l'existence de l'employe
-    $sql = "SELECT * FROM employe WHERE IDemploye = :idmodif ";
+    $sql = "SELECT * FROM employe WHERE IDemploye = :id";
 
     $requete = $base->prepare($sql);
-    $requete->execute([':idmodif' => $idmodif]);
+    $requete->execute([':id' => $idmodif]);
 
-    $empl = $requete->fetch(PDO::FETCH_ASSOC);
+    $employe = $requete->fetch(PDO::FETCH_ASSOC);
 
-    if (!$empl) {
-        die("Aucun employe ne correspond à cet identifiant.");
+    if (!$employe) {
+        die("Aucun client ne correspond à cet identifiant.");
     }
 
     // Si le formulaire de modification a été soumis
     if ($_SERVER['REQUEST_METHOD'] === 'POST'
         && isset($_POST['modifier'])) {
 
-        $champs = ['Nom_e', 'Prenom_e', 'IDgrade'];
+        $champs = ['Nom_e', 'Prenom_e', 'Rue', 'IDgrade'];
 
         $modifications = [];
         $parametres = [];
@@ -79,27 +80,29 @@ try {
 
     <h1>Modifier mes informations personnelles</h1>
 
-    <p>Identifiant employé :
+    <p>Identifiant client :
        <strong><?php echo htmlspecialchars($idmodif); ?></strong>
     </p>
 
     <form action="modif_employe.php" method="post">
 
+        <input type="hidden" name="idmodif"
+               value="<?php echo htmlspecialchars($idmodif); ?>">
+
         Nom :
-        <input type="text" name="Nom"
-               value="<?php echo htmlspecialchars($empl['Nom_e']); ?>">
+        <input type="text" name="Nom_e"
+               value="<?php echo htmlspecialchars($employe['Nom_e']); ?>">
         <br><br>
 
         Prénom :
-        <input type="text" name="Prenom"
-               value="<?php echo htmlspecialchars($empl['Prenom_e']); ?>">
+        <input type="text" name="Prenom_e"
+               value="<?php echo htmlspecialchars($employe['Prenom_e']); ?>">
         <br><br>
 
-        Identifiant du grade :
-        <input type="text" name="Grade"
-               value="<?php echo htmlspecialchars($empl['IDgrade']); ?>">
+        Grade :
+        <input type="text" name="IDgrade"
+               value="<?php echo htmlspecialchars($employe['IDgrade']); ?>">
         <br><br>
-        
         
 
         <input type="submit" name="modifier" value="Enregistrer les modifications">

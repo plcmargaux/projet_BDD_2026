@@ -1,8 +1,9 @@
 <?php 
 try { 
     $produit=$_POST['prod'];
-    $qte=$_POST['qte']
-    if(isset($commande)){
+    $qte=$_POST['qte'];
+    echo "coucou";
+    if(isset($produit)){
     // a. Connexion à la base de données   
     $base = new PDO('mysql:host=localhost; dbname=projet2','root','');
     echo "connexion a la base de donnees reussie";
@@ -10,7 +11,7 @@ try {
 
     $base->beginTransaction();
 
-    $sql="UPDATE produit SET Quantite_en_stock= '$qte' WHERE produit.Code_produit='$prod'";
+    $sql="UPDATE produit SET Quantite_en_stock= '$qte' WHERE produit.Code_produit='$produit'";
     $requete=$base->prepare($sql);
 
     $requete->execute();

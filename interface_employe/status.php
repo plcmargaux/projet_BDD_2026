@@ -1,7 +1,7 @@
 <?php 
 try { 
     $commande=$_POST['commande'];
-    $statut=$_POST['statut']
+    $statut=$_POST['statut'];
     if(isset($commande)){
     // a. Connexion à la base de données   
     $base = new PDO('mysql:host=localhost; dbname=projet2','root','');

@@ -85,7 +85,7 @@ catch (PDOException $e) {
     </form>
 
     <h2>3. Afficher mes commandes non terminees</h2>
-            <form action = 'commande_act_employe.php' method = 'post'>
+            <form action = 'commande_act_employee.php' method = 'post'>
                         <input type="hidden" name="id" value="<?php echo htmlspecialchars($employe['IDemploye']); ?>"> 
                         <input type = 'submit' value = ' Afficher'>
             </form>
@@ -102,7 +102,7 @@ catch (PDOException $e) {
            <form action = 'status.php' method = 'post'>  
                 Numero de la commande : <input type="text" name="commande">
                 Numero du nouveau statut (1,2,3) : <input type="text" name="statut">
-                <input type = 'submit' value = 'Afficher'>
+                <input type = 'submit' value = 'Modifier'>
             </form> 
 
     <h2>6. Mettre à jour le stock</h2>
