@@ -33,6 +33,7 @@ try {
     if (!$client) {
         die("Aucun client ne correspond à cette adresse e-mail.");
     }
+    if($client['liste_noire']==1){  die("Vous ne pouvez pas effectuer de commande"); }
 
 
     // 4. Récupération de la liste des produits
