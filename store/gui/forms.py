@@ -119,3 +119,35 @@ class AdminModificationEmployeForm(forms.ModelForm):
     class Meta:
         model = Employe
         fields = ['nom_e', 'prenom_e', 'id_grade']
+
+class ListeNoireForm(forms.Form):
+    Email=forms.CharField(label="Email du Client")
+
+class CommandeList(ListView):
+    model = Commande
+    template_name = 'gui/liste_commande2.html'
+    context_object_name = 'commandes'
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        commandes_brutes = Commande.objects.all().order_by('n_commande')
+
+        liste_commandes = []
+        for cmd in commandes_brutes:
+            dernier_lien_etat = LienEtat.objects.filter(n_commande=cmd).order_by('-date_heure').first()
+            etat_actuel = dernier_lien_etat.id_etat_commande.etat if dernier_lien_etat else "Inconnu"
+            if etat_actuel == "Terminée":
+                continue
+            lignes_articles = ListeDArticles.objects.filter(n_commande=cmd).select_related('code_produit')
+
+            articles_str = ", ".join(f"{ligne.code_produit.nom_p} (x{ligne.quantite})" for ligne in lignes_articles)
+
+            liste_commandes.append({
+                'n_commande': cmd.n_commande,
+                'date': cmd.date,
+                'articles': articles_str,
+                'etat': etat_actuel,
+                'commentaires': cmd.commentaires,
+            })
+
+        context['commandes'] = liste_commandes
+        return context

@@ -5,7 +5,7 @@ from django.shortcuts import render,redirect, get_object_or_404
 from django.contrib import messages
 from django . db . models import ProtectedError
 from gui . models import Client, Ville, Grade, Employe, Categorie, Produit, EtatDeCommande, Commande, EnCharge, LienEtat, ListeDArticles
-from gui.forms import InscriptionClientForm, ConnexionClientForm, ModificationClientForm, AffichageClientForm, CommandeClientForm, CommandList, ConnexionAdminForm, AjoutEmployeForm, ModifEmployeForm, AdminModificationEmployeForm
+from gui.forms import InscriptionClientForm, ConnexionClientForm, ModificationClientForm, AffichageClientForm, CommandeClientForm, CommandList, ConnexionAdminForm, AjoutEmployeForm, ModifEmployeForm, AdminModificationEmployeForm, ListeNoireForm
 
 def accueil(request):
     if request.method == 'POST':
@@ -165,6 +165,7 @@ def page_admin(request):
     add_form=AjoutEmployeForm()
     mode_form=ModifEmployeForm()
     del_form=ModifEmployeForm()
+    lstn_form=ListeNoireForm()
 
     if request.method == 'POST':
         if 'btn_ajout' in request.POST:
@@ -201,6 +202,24 @@ def page_admin(request):
                         messages.error(request, f"Aucun employé trouvé avec l'ID {emp_id}.")
                     except ProtectedError:
                         messages.error(request, "Impossible de supprimer cet employé car il est lié à des commandes.")
+        elif 'btn_lstn' in request.POST:
+            lstn_form=ListeNoireForm(request.POST)
+            if lstn_form.is_valid():
+                email=lstn_form.cleaned_data['Email']
+                try:
+                    client = Client.objects.get(e_mail=email)
+                    client.liste_noire= not client.liste_noire
+                    client.save()
+                    if client.liste_noire:
+                        messages.success(request, f"Le client {email} a été ajouté à la liste noire.")
+                    else:
+                        messages.success(request, f"Le client {email} a été retiré de la liste noire.")
+                    return redirect(request.path)
+                except Client.DoesNotExist:
+                    messages.error(request, f"Aucun client trouvé avec l'adresse {email}.")
+        elif 'btn_commandes' in request.POST:
+            return redirect('commandes/')
+
 
 
 
@@ -208,6 +227,7 @@ def page_admin(request):
         'add_employe_form': add_form,
         'mod_employe_form': mode_form,
         'del_employe_form': del_form,
+        'lstn_form':lstn_form,
     })
 
 def modif_empl(request, id_employe):

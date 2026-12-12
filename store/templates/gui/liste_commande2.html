@@ -1,0 +1,28 @@
+<h2>Afficher les commandes à faire :</h2>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>N° Commande</th>
+            <th>Date</th>
+            <th>Articles commandés</th>
+            <th>État</th>
+            <th>Commentaires</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cmd in commandes %}
+        <tr>
+            <td>{{ cmd.n_commande }}</td>
+            <td>{{ cmd.date|date:"Y-m-d" }}</td>
+            <td>{{ cmd.articles }}</td>
+            <td>{{ cmd.etat }}</td>
+            <td>{{ cmd.commentaires }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">Vous n'avez passé aucune commande pour le moment.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

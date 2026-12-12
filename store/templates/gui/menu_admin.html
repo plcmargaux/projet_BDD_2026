@@ -36,3 +36,16 @@
     {{ del_employe_form.as_p }}
     <button type="submit" name="btn_del">Supprimer</button>
 </form>
+
+<h2>Ajouter ou retirer un client de la liste noire :</h2>
+<form method="post">
+    {% csrf_token %}
+	{{ lstn_form.as_p }}
+    <button type="submit" name="btn_lstn">Modifier</button>
+</form>
+
+<h2>Afficher les commandes en cours :</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="btn_commandes">Afficher les commandes</button>
+</form>
