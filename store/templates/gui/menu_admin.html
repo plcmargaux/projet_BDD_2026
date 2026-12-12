@@ -1,0 +1,38 @@
+<head>
+    <title>Menu Admin</title>
+</head>
+
+<h1>Mon interface Admin</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <p><strong>{{ message }}</strong></p>
+    {% endfor %}
+{% endif %}
+
+<h2>Ajouter un employé :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ add_employe_form.as_p }}
+    <button type="submit" name="btn_ajout">Ajouter</button>
+</form>
+
+<h2>Afficher mes employés :</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="btn_liste">Afficher</button>
+</form>
+
+<h2>Modifier un employé :</h2>
+<form method="post">
+    {% csrf_token %}
+	{{ mod_employe_form.as_p }}
+    <button type="submit" name="btn_mode">Modifier</button>
+</form>
+
+<h2>Supprimer un employé :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ del_employe_form.as_p }}
+    <button type="submit" name="btn_del">Supprimer</button>
+</form>

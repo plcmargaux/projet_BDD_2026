@@ -1,0 +1,36 @@
+from gui.models import Ville
+
+villes_a_ajouter = [
+    Ville(code_postal="2000", nom_v="Anvers"),
+    Ville(code_postal="9000", nom_v="Gand"),
+    Ville(code_postal="6000", nom_v="Charleroi"),
+    Ville(code_postal="4000", nom_v="Liège"),
+    Ville(code_postal="1000", nom_v="Bruxelles"),
+    Ville(code_postal="1070", nom_v="Anderlecht"),
+    Ville(code_postal="1030", nom_v="Schaerbeek"),
+    Ville(code_postal="8000", nom_v="Bruges"),
+    Ville(code_postal="5000", nom_v="Namur"),
+    Ville(code_postal="3000", nom_v="Louvain"),
+    Ville(code_postal="1080", nom_v="Molenbeek-Saint-Jean"),
+    Ville(code_postal="7000", nom_v="Mons"),
+    Ville(code_postal="9300", nom_v="Alost"),
+    Ville(code_postal="2800", nom_v="Malines"),
+    Ville(code_postal="9120", nom_v="Beveren-Kruibeke-Zwijndrecht"),
+    Ville(code_postal="1050", nom_v="Ixelles"),
+    Ville(code_postal="1180", nom_v="Uccle"),
+    Ville(code_postal="9100", nom_v="Saint-Nicolas"),
+    Ville(code_postal="8500", nom_v="Courtrai"),
+    Ville(code_postal="7100", nom_v="La Louvière"),
+    Ville(code_postal="8400", nom_v="Ostende"),
+    Ville(code_postal="7500", nom_v="Tournai"),
+    Ville(code_postal="3600", nom_v="Genk"),
+    Ville(code_postal="8800", nom_v="Roulers"),
+    Ville(code_postal="4100", nom_v="Seraing"),
+    Ville(code_postal="7700", nom_v="Mouscron"),
+    Ville(code_postal="1200", nom_v="Woluwe-Saint-Lambert"),
+    Ville(code_postal="1190", nom_v="Forest"),
+    Ville(code_postal="4800", nom_v="Verviers"),
+    Ville(code_postal="1090", nom_v="Jette"),
+]
+
+Ville.objects.bulk_create(villes_a_ajouter)

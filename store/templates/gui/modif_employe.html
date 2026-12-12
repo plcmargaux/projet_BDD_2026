@@ -1,0 +1,11 @@
+<head>
+    <title>Mofifier Employé</title>
+</head>
+
+<h1>Modifier l'employé #{{ employe.id_employe }} ({{ employe.prenom_e }} {{ employe.nom_e }})</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Enregistrer les modifications</button>
+    </form>

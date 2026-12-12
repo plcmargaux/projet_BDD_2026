@@ -1,0 +1,34 @@
+<h1>Mon interface Client</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <p><strong>{{ message }}</strong></p>
+    {% endfor %}
+{% endif %}
+
+<h2>Prendre commande :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ commander_form.as_p }}
+    <button type="submit" name="btn_commande">Commander</button>
+</form>
+
+
+<h2>Modifier mes informations :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ modifc_form.as_p }}
+    <button type="submit" name="btn_modification">Modifier</button>
+</form>
+
+<h2>Afficher mes informations :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ afficherc_form.as_p }}
+</form>
+
+<h2>Afficher mes commandes :</h2>
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" name="btn_list">Afficher</button>
+</form>

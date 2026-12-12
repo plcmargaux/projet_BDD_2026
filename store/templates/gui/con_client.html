@@ -1,0 +1,22 @@
+<h1>Connexion Client</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <p><strong>{{ message }}</strong></p>
+    {% endfor %}
+{% endif %}
+
+<h2>S'inscrire en tant que client :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ inscription_form.as_p }}
+    <button type="submit" name="btn_inscription">S'inscrire</button>
+</form>
+
+<h2>Se connecter en tant que client :</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ connexion_form.as_p }}
+    <button type="submit" name="btn_connexion">Se connecter</button>
+</form>
+
